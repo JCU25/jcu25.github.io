@@ -1,4 +1,6 @@
+@import "tailwindcss";
 @import url("https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap");
+@config "../../tailwind.config.mjs";
 
 :root {
 	--ink: #7a5967;
