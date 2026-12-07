@@ -10,6 +10,12 @@ interface Job {
 const jobs: Job[] = [
 	{
 		period: "2026",
+		role: "Full Stack Developer",
+		company: "Freelance",
+		description: "Developed landing pages for businesses.",
+	},
+	{
+		period: "2026",
 		role: "Software Engineering Consultant",
 		company: "Freelance",
 		description:
@@ -44,18 +50,18 @@ const jobs: Job[] = [
 
 <section class="experience py-14 rounded-t-[30px] -mt-[20px] border border-t-[#E1C4CD] shadow-[0px_-1px_10px_0px] shadow-amber-900/20">
 	<div class="px-4 sm:px-[60px] md:px-[105px]">
-		<p class="text-base">EXPERIENCE</p>
-		<div class="mt-8 flex flex-col gap-8">
+		<p class="text-[1rem] lg:[1.5rem]">EXPERIENCE</p>
+		<div class="mt-6 sm:mt-8 flex flex-col gap-6">
 			{jobs.map((job) => (
-				<div class="flex flex-col gap-1">
-					<p class="text-[0.9rem] text-[var(--muted)]">
+				<div class="flex flex-col gap-0.5">
+					<p class="text-[0.9rem] text-[var(--muted)] font-light">
 						{job.period}
 					</p>
-					<h3 class="text-[1rem] font-bold">{job.role}</h3>
-					<p class="text-[var(--accent-soft)] text-[0.9rem]">
+					<h3 class="text-[1.1rem] font-bold">{job.role}</h3>
+					<p class="text-[var(--accent-soft)] text-[0.9rem] font-light">
 						{job.company}
 					</p>
-					<p class="text-[1rem] text-[var(--muted)]">
+					<p class="text-[0.9rem] text-[var(--muted)]">
 						{job.description}
 					</p>
 				</div>
