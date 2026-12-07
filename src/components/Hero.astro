@@ -23,13 +23,13 @@ const socials = [
 			<p class="text-2xl lg:text-4xl text-[var(--muted)]">
 				full stack AI engineer;
 			</p>
-			<!-- TODO: add icon animations for git n linkedin -->
-			<!-- TODO: add 'underlining' animation (optional) for email -->
 
 			<div class="flex flex-row items-center gap-2 mt-0">
 				<a
 					href={socials[0].href}
 					aria-label="GitHub"
+					class="icon-wiggle inline-flex"
+
 					target="_blank"
 					rel="noreferrer nofollow external"
 				>
@@ -42,6 +42,7 @@ const socials = [
 				<a
 					href={socials[1].href}
 					aria-label="LinkedIn"
+					class="icon-wiggle inline-flex"
 					target="_blank"
 					rel="noreferrer nofollow external"
 				>
@@ -74,5 +75,38 @@ const socials = [
 			#e7ffce 0%,
 			/* #f3ecf8 55%, */ #ffdbf8 76%
 		);
+	}
+
+	.icon-wiggle:hover,
+	.icon-wiggle:focus-visible {
+		animation: wiggle 500ms ease-in-out;
+	}
+
+	@keyframes wiggle {
+		0% {
+			transform: rotate(0deg);
+		}
+		15% {
+			transform: rotate(-14deg);
+		}
+		35% {
+			transform: rotate(14deg);
+		}
+		55% {
+			transform: rotate(-10deg);
+		}
+		75% {
+			transform: rotate(10deg);
+		}
+		100% {
+			transform: rotate(0deg);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.icon-wiggle:hover,
+		.icon-wiggle:focus-visible {
+			animation: none;
+		}
 	}
 </style>
