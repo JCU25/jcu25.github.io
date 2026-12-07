@@ -1,0 +1,20 @@
+---
+import TechStack from "./TechStack.tsx";
+---
+
+<section class="stack-section px-4 py-10 pb-16 sm:px-[60px] sm:pb-20 md:px-[105px] md:py-10 lg:min-h-[400px] h-fit overflow-y-auto">
+	<div>
+		<TechStack client:load />
+	</div>
+</section>
+
+<style>
+	.stack-section {
+		background: linear-gradient(
+			135deg,
+			#b2fcff 0%,
+			#f1ffca 76%,
+			#fabee4 100%
+		);
+	}
+</style>

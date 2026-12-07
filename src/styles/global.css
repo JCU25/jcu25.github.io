@@ -1,0 +1,28 @@
+@import url("https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap");
+
+:root {
+	--ink: #7a5967;
+	--muted: #90727f;
+	--accent: #bb1dab; /* the "JAN." magenta/purple */
+	--accent-soft: #ff3fa5; /* tag / company name pink */
+	--line: rgba(0, 0, 0, 0.08);
+	--font-display: "Asta Sans", monospace;
+	--font-body: "Asta Sans", sans-serif;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	color: var(--ink);
+	font-family: var(--font-body);
+	font-weight: 400;
+}
+
+a {
+	text-decoration: none;
+}

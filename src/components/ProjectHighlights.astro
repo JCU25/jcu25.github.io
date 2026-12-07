@@ -1,0 +1,347 @@
+---
+interface Project {
+	title: string;
+	tags: string[];
+	description: string;
+	imageHref?: string;
+	linkLabel?: string;
+	linkHref?: string;
+}
+
+const projects: Project[] = [
+	{
+		title: "README Generator",
+		tags: [
+			"AI-assisted",
+			"Gemini AI Integration",
+			"Full Stack",
+			"Deployment & Analytics",
+		],
+		description:
+			"A Gemini AI-powered README file generator intended for developers to save time crafting one!",
+		imageHref: "/assets/projects/readme.png",
+		linkLabel: "Live Site",
+		linkHref: "https://readme-generator-plum.vercel.app/",
+	},
+	{
+		title: "OPED Enterprise System",
+		tags: [
+			"Lead Back End",
+			"Deployment & Analytics",
+			"REST API Implementation",
+			"Ongoing",
+		],
+		description:
+			"Led the development of an enterprise system to coordinate company partnerships and student interships data while streamlining workflow, improving efficiency by 35%.",
+		imageHref: "/assets/projects/oped.png",
+	},
+	{
+		title: "Shelfgleam",
+		tags: [
+			"AI-assisted",
+			"Claude API Integration",
+			"Node.js",
+			"React",
+			"Full Stack",
+			"Ongoing",
+		],
+		description:
+			"A Gemini AI-powered README file generator intended for developers to save time crafting one!",
+		imageHref: "/assets/projects/shelfgleam.png",
+		linkLabel: "GitHub",
+		linkHref: "https://github.com/JCU25/shelfgleam",
+	},
+	{
+		title: "ECD-DSA",
+		tags: ["YOLOv8", "AI Integration", "Python", "App Development"],
+		description:
+			"Developed a real-time crowd density monitoring application on an event-driven Hub-and-Spoke architecture using Python.",
+	},
+];
+---
+
+<section class="px-4 sm:px-[60px] md:px-[50px]">
+	<div class="rounded-[30px]">
+		<div class="carousel relative" data-carousel>
+			<h2 class="text-base md:text-base lg:text-lg text-[#A38692] mb-5 absolute -top-3 sm:-top-2.5 lg:-top-3 left-[1.6em] z-20 bg-gradient-to-r from-[#EDF5D8] to-[#F2ECE5] sm:to-[#F0F3DD] px-[10px]">
+				PROJECT HIGHLIGHTS
+			</h2>
+
+			<div class="mx-auto overflow-hidden rounded-[30px] border border-black 2xl:max-w-[1950px] md:h-[372px] bg-white/10">
+				<div class="track h-full w-full">
+					{projects.map((project) => (
+						<div class="slide">
+							<div class="h-full w-full flex flex-col gap-4 md:flex-row justify-around lg:gap-8 p-6 lg:p-10">
+								<div class="border border-[#E54AE0] rounded-[15px] flex-grow h-grow w-full min-h-[120px] md:max-w-[35%] max-h-[250px] overflow-hidden">
+									{project.imageHref ? (
+										<img
+											src={project.imageHref}
+											alt={project.title}
+											class="h-full w-full object-cover object-top"
+										/>
+									) : (
+										/* default image if image isn't given */
+										<div class="bg-[#10131a] overflow-hidden h-full flex flex-col">
+											<div class="flex flex-row items-center gap-1 py-[6px] px-[8px] bg-[#1b1f29] h-[15%]">
+												<span class="w-[0.5rem] h-[0.5rem] rounded-[50%] bg-[#3a3f4b]" />
+												<span class="w-[0.5rem] h-[0.5rem] rounded-[50%] bg-[#3a3f4b]" />
+												<span class="w-[0.5rem] h-[0.5rem] rounded-[50%] bg-[#3a3f4b]" />
+											</div>
+											<div class="flex h-full">
+												<div class="w-[28%] bg-[#1e2a4a]" />
+												<div class="flex flex-1 flex-col gap-[5%] sm:gap-[4%] p-[2%] sm:p-[3%]">
+													<div class="bg-[#2b3240] h-[6px] sm:h-[8px] rounded-[3px] w-70" />
+													<div class="bg-[#2b3240] h-[6px] sm:h-[8px] rounded-[3px] w-40" />
+													<div class="bg-[#2b3240] h-[6px] sm:h-[8px] rounded-[3px] w-90" />
+													<div class="bg-[#3f6fd1] w-[50%] h-[10%] md:h-[6%] rounded-[3px] mt-auto" />
+												</div>
+											</div>
+										</div>
+									)}
+								</div>
+								<div class="flex flex-col gap-4 md:justify-between lg:max-w-[50vw] h-full">
+									<div class="flex flex-col gap-4">
+										<h3 class="font-bold sm:font-normal text-[1.2rem] sm:text-[1.4rem] lg:font-medium lg:text-[1.8rem]">
+											{project.title}
+										</h3>
+										<div class="flex flex-wrap gap-x-3 gap-y-2">
+											{project.tags.map((tag) => (
+												<span class="font-light text-[var(--accent-soft)] text-[1rem] px-4 sm:px-6 rounded-[30px] bg-[#FFF8FC] border border-[var(--accent-soft)]">
+													{tag}
+												</span>
+											))}
+										</div>
+										<p class="text-lg text-[var(--muted)]">
+											{project.description}
+										</p>
+									</div>
+									{project.linkLabel && project.linkHref && (
+										<a
+											class="justify-self-end border-b border-b-[var(--ink)] hover:text-[#982153] hover:border-b-[#982153] w-fit"
+											href={project.linkHref}
+											target="_blank"
+										>
+											{project.linkLabel}
+										</a>
+									)}
+								</div>
+							</div>
+						</div>
+					))}
+				</div>
+			</div>
+
+			{projects.length > 1 && (
+				<>
+					<button class="chevron prev" aria-label="Previous project">
+						<svg
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<polyline points="15 18 9 12 15 6" />
+						</svg>
+					</button>
+					<button class="chevron next" aria-label="Next project">
+						<svg
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<polyline points="9 18 15 12 9 6" />
+						</svg>
+					</button>
+					<div class="dots">
+						{projects.map((_, i) => (
+							<button
+								class="dot"
+								data-dot={i}
+								aria-label={`Go to project ${i + 1}`}
+							/>
+						))}
+					</div>
+				</>
+			)}
+		</div>
+	</div>
+</section>
+<script>
+	document
+		.querySelectorAll<HTMLElement>("[data-carousel]")
+		.forEach((root) => {
+			const track = root.querySelector<HTMLElement>(".track")!;
+			const slides = Array.from(
+				root.querySelectorAll<HTMLElement>(".slide"),
+			);
+			const dots = Array.from(root.querySelectorAll<HTMLElement>(".dot"));
+			const count = slides.length;
+			let index = 0;
+
+			function go(n: number) {
+				index = (n + count) % count; // wraps around
+				track.style.transform = `translateX(-${index * 100}%)`;
+				slides.forEach((s, i) => (s.inert = i !== index)); // keeps hidden links out of tab order
+				dots.forEach((d, i) =>
+					d.classList.toggle("active", i === index),
+				);
+			}
+
+			root.querySelector(".prev")?.addEventListener("click", () =>
+				go(index - 1),
+			);
+			root.querySelector(".next")?.addEventListener("click", () =>
+				go(index + 1),
+			);
+			dots.forEach((d, i) => d.addEventListener("click", () => go(i)));
+
+			// swipe on mobile
+			let startX = 0;
+			root.addEventListener(
+				"touchstart",
+				(e) => (startX = e.touches[0].clientX),
+				{ passive: true },
+			);
+			root.addEventListener("touchend", (e) => {
+				const dx = e.changedTouches[0].clientX - startX;
+				if (Math.abs(dx) > 50) go(index + (dx < 0 ? 1 : -1));
+			});
+
+			go(0);
+		});
+</script>
+<style>
+	/* .wrapper {
+	}
+
+	/* carousel */
+	.carousel {
+		position: relative;
+	}
+
+	.track {
+		display: flex;
+		transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+	}
+
+	.slide {
+		flex: 0 0 100%;
+		min-width: 0;
+	}
+
+	.chevron {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		width: 32px;
+		height: 32px;
+		display: grid;
+		place-items: center;
+		border-radius: 50%;
+		border: 1px solid var(--line);
+		background: rgba(255, 255, 255, 0.85);
+		color: var(--accent);
+		cursor: pointer;
+		transition:
+			background 0.2s,
+			transform 0.2s;
+		z-index: 2;
+	}
+	.chevron:hover {
+		background: #fff;
+		transform: translateY(-50%) scale(1.08);
+	}
+	.chevron svg {
+		width: 16px;
+		height: 16px;
+	}
+	.prev {
+		left: -14px;
+	}
+	.next {
+		right: -14px;
+	}
+
+	.dots {
+		display: flex;
+		justify-content: center;
+		gap: 8px;
+		margin-top: 14px;
+	}
+	.dot {
+		width: 7px;
+		height: 7px;
+		padding: 0;
+		border: none;
+		border-radius: 50%;
+		background: rgba(0, 0, 0, 0.15);
+		cursor: pointer;
+		transition:
+			background 0.3s,
+			transform 0.3s;
+	}
+	.dot.active {
+		background: var(--accent);
+		transform: scale(1.3);
+	}
+
+	.info {
+		flex: 1;
+	}
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		margin-bottom: 12px;
+	}
+	.tag {
+		font-size: 11.5px;
+		font-family: var(--font-display);
+		color: var(--accent-soft);
+		border: 1px solid var(--accent-soft);
+		border-radius: 20px;
+		padding: 3px 10px;
+	}
+	.desc {
+		font-size: 14px;
+		color: #4a4a4a;
+		line-height: 1.5;
+		margin: 0 0 12px;
+	}
+
+	@media (max-width: 640px) {
+		.card {
+			flex-direction: column;
+		}
+		.thumb {
+			flex: none;
+		}
+		.prev {
+			left: -10px;
+		}
+		.next {
+			right: -10px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.track {
+			transition: none;
+		}
+	}
+	@media (max-width: 640px) {
+		.wrapper {
+			padding: 0 20px;
+		}
+	}
+	@media (min-width: 640px) and (max-width: 1024px) {
+		.wrapper {
+			padding: 0 60px;
+		}
+	}
+</style>*/
