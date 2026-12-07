@@ -129,7 +129,7 @@ export default function TechStack() {
         }
         .tab.active {
           color: var(--ink);
-          font-weight: 600;
+          font-weight: 800;
           border-bottom-color: 2px solid var(--ink);
         }
       `}</style>
