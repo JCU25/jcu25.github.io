@@ -5,8 +5,8 @@
 :root {
 	--ink: #7a5967;
 	--muted: #90727f;
-	--accent: #bb1dab; /* the "JAN." magenta/purple */
-	--accent-soft: #ff3fa5; /* tag / company name pink */
+	--accent: #bb1dab;
+	--accent-soft: #ff3fa5;
 	--line: rgba(0, 0, 0, 0.08);
 	--font-display: "Asta Sans", monospace;
 	--font-body: "Asta Sans", sans-serif;
