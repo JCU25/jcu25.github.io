@@ -100,7 +100,7 @@ export default function TechStack() {
 
 	return (
 		<div className="techstack">
-			<div className="flex flex-wrap gap-[28px] mb-[36px] border-b border-b-[var(--muted/60)] w-fit">
+			<div className="flex flex-wrap gap-[28px] mb-[36px] w-fit">
 				{TABS.map((tab) => (
 					<button
 						key={tab.id}
@@ -112,38 +112,25 @@ export default function TechStack() {
 				))}
 			</div>
 
-			<div className="badges">
+			<div className="flex flex-wrap gap-6 max-w-[950px]">
 				{current.items.map((item) => (
 					<Badge key={item.label} item={item} />
 				))}
 			</div>
 
 			<style>{`
-        .tabs {
-          display: flex;
-          gap: 28px;
-          margin-bottom: 36px;
-          flex-wrap: wrap;
-        }
         .tab {
           background: none;
           border: none;
-          font-family: 'Inter', sans-serif;
-          font-size: 14px;
-          color: #666;
           cursor: pointer;
+		  color:var(--muted);
           padding: 0 0 6px;
-          border-bottom: 2px solid transparent;
+          border-bottom: 1px solid #90727f;
         }
         .tab.active {
-          color: #1a1a1a;
+          color: var(--ink);
           font-weight: 600;
-          border-bottom-color: #1a1a1a;
-        }
-        .badges {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 14px;
+          border-bottom-color: 2px solid var(--ink);
         }
       `}</style>
 		</div>
