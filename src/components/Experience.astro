@@ -1,0 +1,76 @@
+---
+interface Job {
+	period: string;
+	role: string;
+	company: string;
+	description: string;
+	relatedLinks?: { label: string; url: string }[];
+}
+
+const jobs: Job[] = [
+	{
+		period: "2026",
+		role: "Software Engineering Consultant",
+		company: "Freelance",
+		description:
+			"Provided consulting services for businesses planning to integrate and automate softwares.",
+	},
+
+	{
+		period: "2025",
+		role: "Full Stack Developer - Mobile Focused",
+		company: "Enov8tive",
+		description:
+			"Pioneered the notification system for a multi-tenant healthcare SaaS startup; integrating GraphQL APIs and crafting pixel-perfect screens, while coordinating with other developers.",
+	},
+	{
+		period: "2024-2025",
+		role: "Back End Advisor",
+		company:
+			"Mapua Malayan Colleges Mindanao Office for Corporate Partnerships",
+		description:
+			"Mentored and advised new developers on features to be implemented when necessary.",
+	},
+	{
+		period: "2022-2024",
+		role: "Lead Back End Developer",
+		company:
+			"Mapua Malayan Colleges Mindanao Office for Corporate Partnerships",
+		description:
+			"Owned the back end development of an enterprise platform, monitoring partnerships and student internship data; crafting complex multi-table join queries, and scheduled cron jobs to automate workflows.",
+	},
+];
+---
+
+<section class="experience py-14 rounded-t-[30px] -mt-[20px] border border-t-[#E1C4CD] shadow-[0px_-1px_10px_0px] shadow-amber-900/20">
+	<div class="px-4 sm:px-[60px] md:px-[105px]">
+		<p class="text-base">EXPERIENCE</p>
+		<div class="mt-8 flex flex-col gap-8">
+			{jobs.map((job) => (
+				<div class="flex flex-col gap-1">
+					<p class="text-[0.9rem] text-[var(--muted)]">
+						{job.period}
+					</p>
+					<h3 class="text-[1rem] font-bold">{job.role}</h3>
+					<p class="text-[var(--accent-soft)] text-[0.9rem]">
+						{job.company}
+					</p>
+					<p class="text-[1rem] text-[var(--muted)]">
+						{job.description}
+					</p>
+				</div>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.experience {
+		background: linear-gradient(
+			135deg,
+			#e7ffce 0%,
+			#ffe9fb 68%,
+			#d2ffec 98%
+		);
+	}
+</style>
